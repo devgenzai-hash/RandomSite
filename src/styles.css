@@ -1,0 +1,128 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: #000;
+  color: #f4f4f4;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+/* Scroll-driver: a tall invisible spacer gives us pages of scroll. */
+.scroll-spacer {
+  position: relative;
+  width: 100%;
+  height: 600vh; /* 6 acts */
+  pointer-events: none;
+}
+
+/* Canvas pinned, scroll happens behind it. */
+.canvas-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Overlay UI floats above. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 28px;
+  mix-blend-mode: difference;
+  color: #fff;
+}
+
+.overlay header,
+.overlay footer {
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, "JetBrains Mono", "Fira Code", monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.overlay button,
+.overlay .clickable {
+  pointer-events: auto;
+  background: transparent;
+  border: 1px solid currentColor;
+  color: inherit;
+  padding: 6px 10px;
+  font: inherit;
+  cursor: pointer;
+  letter-spacing: 0.18em;
+}
+
+.overlay .brand {
+  font-weight: 800;
+  letter-spacing: 0.4em;
+}
+
+.overlay .seed {
+  opacity: 0.6;
+}
+
+/* Loading veil */
+.veil-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: #000;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.4em;
+  font-size: 12px;
+  transition: opacity 600ms ease;
+}
+.veil-loader.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Crosshair / custom cursor dot */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: none;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  transition: width 120ms ease, height 120ms ease;
+}
+
+/* Hide native cursor on canvas for vibes — keep it for UI buttons */
+canvas {
+  cursor: none !important;
+  outline: none;
+}
